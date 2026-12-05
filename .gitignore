@@ -1,0 +1,19 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Dependencies/build output (if added later)
+node_modules/
+dist/
+build/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
