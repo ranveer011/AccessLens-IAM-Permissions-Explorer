@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>AccessLens — IAM Permissions Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AccessLens home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v5.1c0 5-3.4 8.3-8 10.1-4.6-1.8-8-5.1-8-10.1V6l8-3.2Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
+        <span>Access<span class="brand-light">Lens</span><small>IDENTITY SECURITY</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="workspace-switch"><span class="workspace-avatar">N</span><span><b>Northstar Cloud</b><small>Production org</small></span><span class="chevron">⌄</span></button>
+      <div class="nav-label">MONITOR</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item active" data-page="permissions"><span class="nav-icon">♙</span> Permissions <span class="nav-count">24</span></button>
+        <button class="nav-item" data-page="reviews"><span class="nav-icon">✓</span> Access reviews</button>
+      </nav>
+      <div class="nav-label">MANAGE</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="identities"><span class="nav-icon">♧</span> Identities</button>
+        <button class="nav-item" data-page="policies"><span class="nav-icon">▤</span> Policies</button>
+        <button class="nav-item" data-page="integrations"><span class="nav-icon">⌘</span> Integrations</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><b>Need a hand?</b><p>Explore the guide to least-privilege access.</p><a href="#docs" id="guideLink">View guide <span>↗</span></a></div>
+        <div class="profile"><div class="profile-avatar">RP</div><span><b>Riya Patel</b><small>Security engineer</small></span><button aria-label="Profile menu">•••</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Security posture <span>/</span> <b id="crumb">Permissions</b></div>
+        <div class="top-actions"><span class="env-pill"><i></i> All systems operational</span><button class="icon-button" aria-label="Notifications">♧<em></em></button><div class="top-avatar">RP</div></div>
+      </header>
+
+      <section class="page" id="permissionsPage">
+        <div class="page-heading">
+          <div><div class="eyebrow">IDENTITY & ACCESS MANAGEMENT</div><h1>Permissions explorer</h1><p class="subheading">Find excessive access, reduce risk, and move toward least privilege.</p></div>
+          <div class="heading-actions"><button class="btn btn-secondary" id="exportBtn">↓ Export report</button><button class="btn btn-primary" id="reviewBtn">＋ Start access review</button></div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="metric-card"><div class="metric-top"><span>Identities scanned</span><span class="metric-icon purple">♙</span></div><div class="metric-value">1,284</div><div class="metric-foot"><span class="positive">↑ 8.2%</span> vs. last 30 days</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Excessive permissions</span><span class="metric-icon orange">⚠</span></div><div class="metric-value">24 <span class="metric-unit">findings</span></div><div class="metric-foot"><span class="negative">↑ 3 new</span> since last scan</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Unused permissions</span><span class="metric-icon blue">◷</span></div><div class="metric-value">186</div><div class="metric-foot">No activity in <b>90+ days</b></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Potential risk reduction</span><span class="metric-icon green">↘</span></div><div class="metric-value">32<span class="metric-unit">%</span></div><div class="metric-foot"><span class="positive">↑ 6%</span> this month</div></article>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading"><div><h2>Permission findings</h2><p>Prioritized opportunities to reduce your attack surface.</p></div><div class="scan-status"><span class="pulse"></span> Last scan 12 minutes ago</div></div>
+          <div class="toolbar">
+            <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search identity, role, or permission..." /></div>
+            <select id="riskFilter" aria-label="Filter by risk"><option value="all">All risk levels</option><option value="Critical">Critical risk</option><option value="High">High risk</option><option value="Medium">Medium risk</option><option value="Low">Low risk</option></select>
+            <select id="cloudFilter" aria-label="Filter by cloud"><option value="all">All providers</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="GCP">GCP</option></select>
+            <select id="typeFilter" aria-label="Filter by finding type"><option value="all">All findings</option><option value="Excessive">Excessive access</option><option value="Unused">Unused permission</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th><input type="checkbox" id="selectAll" aria-label="Select all findings"></th><th>IDENTITY / ROLE</th><th>CLOUD</th><th>PERMISSION</th><th>LAST USED</th><th>RISK</th><th>TYPE</th><th></th></tr></thead>
+              <tbody id="findingsBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" hidden><div>⌕</div><b>No findings match these filters</b><p>Try a different search or clear your filters.</p><button class="btn btn-secondary" id="clearFilters">Clear filters</button></div>
+          </div>
+          <div class="table-footer"><span id="resultCount">Showing 6 of 24 findings</span><div class="pagination"><button disabled>‹</button><button class="current">1</button><button>2</button><button>3</button><button>4</button><button>›</button></div></div>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="content-card insight-card"><div class="mini-heading"><div><span class="mini-icon orange">✦</span><h3>Recommended next steps</h3></div><span class="text-link">View all</span></div><div class="recommendation"><span class="recommend-icon red">!</span><div><b>Review 4 critical permissions</b><p>Admin-level access has not been used recently.</p></div><button class="arrow-btn" data-action="critical">→</button></div><div class="recommendation"><span class="recommend-icon blue">◷</span><div><b>Remove 12 stale permissions</b><p>These permissions show no activity for 90+ days.</p></div><button class="arrow-btn" data-action="stale">→</button></div></article>
+          <article class="content-card distribution-card"><div class="mini-heading"><div><span class="mini-icon purple">◉</span><h3>Findings by risk</h3></div><span class="muted">Last 30 days</span></div><div class="risk-bars"><div class="risk-row"><span>Critical</span><div class="bar-track"><i class="bar-critical" style="width:17%"></i></div><b>4</b></div><div class="risk-row"><span>High</span><div class="bar-track"><i class="bar-high" style="width:42%"></i></div><b>10</b></div><div class="risk-row"><span>Medium</span><div class="bar-track"><i class="bar-medium" style="width:29%"></i></div><b>7</b></div><div class="risk-row"><span>Low</span><div class="bar-track"><i class="bar-low" style="width:13%"></i></div><b>3</b></div></div></article>
+        </div>
+      </section>
+
+      <section class="page alternate-page" id="overviewPage" hidden><div class="page-heading"><div><div class="eyebrow">YOUR SECURITY AT A GLANCE</div><h1>Overview</h1><p class="subheading">A high-level view of identity risk across your cloud environment.</p></div><button class="btn btn-primary" data-goto="permissions">Explore findings →</button></div><div class="summary-grid"><article class="metric-card"><div class="metric-top"><span>Total identities</span><span class="metric-icon purple">♙</span></div><div class="metric-value">1,284</div><div class="metric-foot">Across 3 cloud providers</div></article><article class="metric-card"><div class="metric-top"><span>Open findings</span><span class="metric-icon orange">⚠</span></div><div class="metric-value">24</div><div class="metric-foot">4 critical · 10 high</div></article><article class="metric-card"><div class="metric-top"><span>Access reviews due</span><span class="metric-icon blue">✓</span></div><div class="metric-value">7</div><div class="metric-foot">Due in the next 14 days</div></article><article class="metric-card"><div class="metric-top"><span>Policy coverage</span><span class="metric-icon green">◈</span></div><div class="metric-value">92<span class="metric-unit">%</span></div><div class="metric-foot"><span class="positive">↑ 4%</span> this quarter</div></article></div><div class="content-card overview-panel"><div class="card-heading"><div><h2>Where to focus</h2><p>Start with the highest-impact permission risks.</p></div></div><div class="focus-list"><div><span class="focus-number">01</span><div><b>Privileged access without recent usage</b><p>4 identities have admin-level permissions with no recent activity.</p></div><span class="risk critical">Critical</span></div><div><span class="focus-number">02</span><div><b>Unused cloud permissions</b><p>186 permissions have not been used in the last 90 days.</p></div><span class="risk high">High</span></div><div><span class="focus-number">03</span><div><b>Broad wildcard policies</b><p>Review roles with broad resource or action scopes.</p></div><span class="risk medium">Medium</span></div></div></div></section>
+
+      <section class="page alternate-page" id="reviewsPage" hidden><div class="page-heading"><div><div class="eyebrow">GOVERNANCE</div><h1>Access reviews</h1><p class="subheading">Validate whether people and services still need the access they have.</p></div><button class="btn btn-primary" id="newReviewBtn">＋ Create review</button></div><div class="summary-grid"><article class="metric-card"><div class="metric-top"><span>In progress</span><span class="metric-icon blue">◷</span></div><div class="metric-value">3</div><div class="metric-foot">Across 3 teams</div></article><article class="metric-card"><div class="metric-top"><span>Awaiting decision</span><span class="metric-icon orange">!</span></div><div class="metric-value">18</div><div class="metric-foot">Reviewer action needed</div></article><article class="metric-card"><div class="metric-top"><span>Completed this month</span><span class="metric-icon green">✓</span></div><div class="metric-value">12</div><div class="metric-foot">86% completion rate</div></article><article class="metric-card"><div class="metric-top"><span>Overdue</span><span class="metric-icon red">⌛</span></div><div class="metric-value">2</div><div class="metric-foot">Needs attention</div></article></div><div class="content-card"><div class="card-heading"><div><h2>Review campaigns</h2><p>Track decisions and follow up with reviewers.</p></div></div><div class="review-list"><div><span class="review-avatar">EN</span><div><b>Engineering production access</b><p>Owner: Engineering · 14 identities</p></div><span class="review-progress"><i style="width:72%"></i></span><b>72%</b><span class="risk high">Due soon</span></div><div><span class="review-avatar">DA</span><div><b>Data platform service accounts</b><p>Owner: Data · 8 identities</p></div><span class="review-progress"><i style="width:45%"></i></span><b>45%</b><span class="risk medium">In progress</span></div><div><span class="review-avatar">FI</span><div><b>Finance privileged roles</b><p>Owner: Finance · 6 identities</p></div><span class="review-progress"><i style="width:100%"></i></span><b>100%</b><span class="risk low">Completed</span></div></div></div></section>
+
+      <section class="page alternate-page" id="genericPage" hidden><div class="page-heading"><div><div class="eyebrow">IDENTITY SECURITY</div><h1 id="genericTitle">Identities</h1><p class="subheading">Manage access and security configuration in one place.</p></div></div><div class="content-card placeholder-panel"><div class="placeholder-icon">◇</div><h2 id="genericHeading">Coming soon</h2><p>This area is represented in the prototype navigation. The primary workflow is available in Permissions Explorer.</p><button class="btn btn-primary" data-goto="permissions">Go to permissions</button></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-symbol">✓</div><h2 id="modalTitle">Start an access review?</h2><p id="modalText">Create a review campaign to validate selected permissions with their owners.</p><div class="modal-actions"><button class="btn btn-secondary" id="cancelModal">Cancel</button><button class="btn btn-primary" id="confirmModal">Continue</button></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
